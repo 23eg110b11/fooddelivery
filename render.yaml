@@ -1,6 +1,6 @@
 services:
-  # Backend Service
-  - type: web
+  # Backend Service (web_service is required in newer Render config)
+  - type: web_service
     name: food-ordering-backend
     env: node
     plan: free
@@ -14,15 +14,14 @@ services:
       - key: NODE_ENV
         value: production
     healthCheckPath: /api/health
-    headers:
-      - http.Security.Cors.AllowedOrigins: ["https://food-ordering-frontend.onrender.com"]
 
-  # Frontend Service
+  # Frontend Service (static site)
   - type: static_site
     name: food-ordering-frontend
     env: static
+    plan: free
     buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: ./frontend/build
+    staticPublishPath: frontend/build
     envVars:
       - key: REACT_APP_API_URL
         value: https://food-ordering-backend.onrender.com/api

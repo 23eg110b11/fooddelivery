@@ -7,13 +7,11 @@ services:
     buildCommand: cd backend && npm install
     startCommand: cd backend && npm start
     envVars:
-      - key: PORT
-        value: 5000
       - key: JWT_SECRET
         generateValue: true
       - key: NODE_ENV
         value: production
-    healthCheckPath: /api/health
+    healthCheckPath: /health
 
   # Frontend Service (static site)
   - type: static_site
